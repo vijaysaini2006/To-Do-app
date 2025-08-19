@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>To-Do — Vijay (Pro)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <h1>✅ To-Do (Pro)</h1>
+
+      <div class="controls">
+        <div class="filters" role="tablist" aria-label="Task filters">
+          <button class="chip active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="chip" data-filter="active" role="tab" aria-selected="false">Active</button>
+          <button class="chip" data-filter="done" role="tab" aria-selected="false">Done</button>
+          <button class="chip" data-filter="due" role="tab" aria-selected="false">Due Soon</button>
+        </div>
+
+        <div class="toolbar">
+          <button id="notifyBtn" class="btn ghost" title="Enable reminders">🔔 Enable Reminders</button>
+          <button id="exportCsv" class="btn ghost" title="Export CSV">⬇️ Export CSV</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="composer" aria-label="Add a new task">
+      <input id="taskInput" type="text" placeholder="What do you need to do?" maxlength="140" />
+      <input id="dueInput" type="datetime-local" />
+      <label class="inline">
+        <input id="remindToggle" type="checkbox" />
+        <span>Remind me at due time</span>
+      </label>
+      <button id="addBtn" class="btn primary">Add</button>
+    </section>
+
+    <section class="list" id="list" aria-live="polite"></section>
+
+    <footer class="bottom">
+      <span id="count">0 items</span>
+      <button id="clearDone" class="btn ghost">Clear completed</button>
+    </footer>
+  </main>
+
+  <template id="itemTpl">
+    <article class="item slide-in" data-id="" draggable="true">
+      <div class="drag-handle" title="Drag to reorder">⋮⋮</div>
+
+      <label class="tick">
+        <input type="checkbox" class="done" />
+        <span class="checkmark" aria-hidden="true"></span>
+      </label>
+
+      <div class="main">
+        <div class="row">
+          <div class="text" contenteditable="false"></div>
+          <div class="badges">
+            <span class="badge due hidden"></span>
+            <span class="badge bell hidden" title="Reminder set">🔔</span>
+          </div>
+        </div>
+
+        <div class="meta">
+          <span class="created"></span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="icon edit" title="Edit">✏️</button>
+        <button class="icon save hidden" title="Save">💾</button>
+        <button class="icon del" title="Delete">🗑️</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
